@@ -50,6 +50,9 @@ RUN sed -i -E 's/^(\s*)# (udev_sync|udev_rules) = 1/\1\2 = 0/' /etc/lvm/lvm.conf
 # NOTE(arnaud) the NFS server runs on the host, the NFS helper only checks it is active
 RUN printf '#!/bin/sh\necho active\n' > /usr/bin/systemctl && chmod +x /usr/bin/systemctl
 
+# NOTE(arnaud) lvextend -r looks for the share mount point in /etc/mtab
+RUN ln -s /proc/self/mounts /etc/mtab
+
 COPY --from=builder /opt/openstack/manila /opt/openstack/manila
 COPY --from=builder /src/manila/etc/manila /etc/manila
 
